@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: a2z-clinic
+    env: python
+    plan: free
+    buildCommand: pip install -r clinic/requirements.txt
+    startCommand: gunicorn clinic.wsgi --log-file -
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11
+      - key: DJANGO_SETTINGS_MODULE
+        value: clinic.settings
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: False
+      - key: ALLOWED_HOSTS
+        value: .onrender.com
